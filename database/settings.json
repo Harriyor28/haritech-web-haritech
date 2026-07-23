@@ -1,0 +1,130 @@
+{
+  "general": {
+    "businessName": "HARITECH EXCLUSIVE",
+    "slogan": "Smart Technology, Smart Living & Space Art",
+    "contactEmail": "info@haritech.com",
+    "contactPhone": "+234 (0) 803 123 4567",
+    "contactAddress": "Main Street Office, Business District",
+    "logoType": "icon",
+    "logoIconClass": "fa-solid fa-microchip",
+    "logoImageUrl": "",
+    "facebook": "#",
+    "twitter": "#",
+    "linkedin": "#",
+    "instagram": "#"
+  },
+  "consultant": {
+    "name": "Dr. Helena Vance",
+    "title": "Director of Business Consultation & ICT Strategy",
+    "bio": "Helena Vance specializes in assisting startups and growing organizations in establishing strong digital footprints, configuring reliable solar microgrids, and executing enterprise systems maintenance. She coordinates technical execution and oversees the training academy at Haritech.",
+    "badges": [
+      "Ph.D. Systems Engineering",
+      "Solar Audit Specialist",
+      "12+ Years Advisory"
+    ],
+    "expertTopics": [
+      "Strategic Business Audits: Formulate digital transformation roadmaps, operations automation, and productivity metrics.",
+      "Smart Energy System Design: Formulate complete off-grid inverter architecture based on load audit calculations.",
+      "ICT Training Curriculum: Formulate customized corporate training and personal career coaching structures."
+    ]
+  },
+  "services": {
+    "energy-tech": {
+      "title": "Smart Energy & Tech Solutions",
+      "tagline": "Empowering you with sustainable power, automation, security & support",
+      "accentColor": "blue",
+      "icon": "⚡",
+      "services": [
+        {
+          "title": "Solar & Smart Energy Solutions",
+          "desc": "Custom solar panel designs, premium inverter systems, battery storage, and energy-saving audits. Get reliable, eco-friendly energy for homes and businesses.",
+          "icon": "☀️"
+        },
+        {
+          "title": "Smart Home Automation",
+          "desc": "Comfort meets security. Control lighting, smart thermostats, automatic locks, and security sensors seamlessly via voice or mobile apps.",
+          "icon": "🏠"
+        },
+        {
+          "title": "CCTV & Security Systems",
+          "desc": "Commercial-grade and residential surveillance camera design, configuration, real-time monitoring, and alarms for complete peace of mind.",
+          "icon": "📹"
+        },
+        {
+          "title": "ICT Solutions & Tech Support",
+          "desc": "Computer builds/upgrades, network setups, virus cleanup, hardware troubleshooting, and ongoing system maintenance for your workspace.",
+          "icon": "💻"
+        }
+      ]
+    },
+    "digital-creative": {
+      "title": "Digital & Creative Services",
+      "tagline": "Building online presence, business identity & digital execution tools",
+      "accentColor": "purple",
+      "icon": "🌐",
+      "services": [
+        {
+          "title": "Web Development & Apps",
+          "desc": "Stunning responsive websites, online shops, web portals, and custom apps designed to grow your audience and ease client onboarding.",
+          "icon": "🌐"
+        },
+        {
+          "title": "Printing, Branding & Graphics",
+          "desc": "Premium graphics design, vector logo creations, brand guidelines, banners, flyer prints, business cards, and customized promotional gifts.",
+          "icon": "🎨"
+        },
+        {
+          "title": "Cyber Café & Online Registrations",
+          "desc": "High-speed internet access, educational portal registrations (JAMB, WAEC, etc.), visa applications, document processing, scanning, and digital editing.",
+          "icon": "🖥️"
+        }
+      ]
+    },
+    "space-design": {
+      "title": "Space Design & Decorative Finishes",
+      "tagline": "Transforming commercial and residential spaces with modern luxury",
+      "accentColor": "green",
+      "icon": "🏡",
+      "services": [
+        {
+          "title": "3D Epoxy Flooring Solutions",
+          "desc": "Vibrant, seamless, dust-free, and high-durability epoxy flooring with customized 3D visuals, metallic colors, or solid glossy finishes for any environment.",
+          "icon": "✨"
+        },
+        {
+          "title": "Modern Interior Design",
+          "desc": "Sophisticated spatial planning, custom lighting design, premium finishes, accent walls, and custom furniture setups for homes, offices, and hotels.",
+          "icon": "🏡"
+        }
+      ]
+    }
+  },
+  "courses": [
+    {
+      "title": "ICT Foundations & Systems Support",
+      "duration": "12 Weeks",
+      "accentClass": "primary",
+      "desc": "Master basic computer architectures, operating systems, advanced office software suites, local networks installation, system assembly, hardware troubleshooting, and technical support operations.",
+      "bullets": [
+        "Basic System builds & upgrades",
+        "Network configuration & cabling",
+        "Operating system installs & recovery"
+      ]
+    },
+    {
+      "title": "Web Development & Creative Design",
+      "duration": "16 Weeks",
+      "accentClass": "solar",
+      "desc": "Build full-scale responsive websites and applications using HTML, CSS, JavaScript, and database tools. Paired with vector designs, branding concepts, logo packages, and customized graphics editing.",
+      "bullets": [
+        "HTML5, CSS3 & Responsive Web Design",
+        "Vector branding & typography assets",
+        "Client-side interactive javascript coding"
+      ]
+    }
+  ],
+  "admin": {
+    "username": "admin",
+    "password": "haritech2026"
+  }
+}

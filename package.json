@@ -1,0 +1,17 @@
+{
+  "name": "haritech-exclusive-portal",
+  "version": "1.0.0",
+  "description": "Premium multipurpose website for Haritech Exclusive Services",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.19.0",
+    "multer": "^2.1.1"
+  }
+}

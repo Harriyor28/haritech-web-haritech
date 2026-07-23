@@ -1,0 +1,674 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<!-- Admin Dashboard CSS -->
+<link rel="stylesheet" href="/css/admin-dash.css">
+
+<main class="container admin-dashboard-layout">
+  
+  <div class="reveal active" style="margin-bottom: 40px; text-align: center;">
+    <div class="badge"><i class="fa-solid fa-screwdriver-wrench"></i> Control Center</div>
+    <h1 style="margin-top: 15px;">Site settings Dashboard</h1>
+    <p style="color: var(--text-secondary);">Manage live text configurations, review inquiries, and check scheduled consultations.</p>
+  </div>
+
+  <!-- Tabs Navigation -->
+  <div class="admin-tabs reveal">
+    <button class="admin-tab-btn active" onclick="switchPanel(event, 'panel-general')"><i class="fa-solid fa-sliders"></i> General</button>
+    <button class="admin-tab-btn" onclick="switchPanel(event, 'panel-services')"><i class="fa-solid fa-list-check"></i> Services Categories</button>
+    <button class="admin-tab-btn" onclick="switchPanel(event, 'panel-consultant')"><i class="fa-solid fa-user-tie"></i> Consultant Profile</button>
+    <button class="admin-tab-btn" onclick="switchPanel(event, 'panel-academy')"><i class="fa-solid fa-graduation-cap"></i> Academy Hub</button>
+    <button class="admin-tab-btn" onclick="switchPanel(event, 'panel-inquiries')"><i class="fa-solid fa-inbox"></i> Inquiries Inbox (<%= inquiries.length %>)</button>
+  </div>
+
+  <!-- Main Forms Panels Container -->
+  <div class="reveal">
+    
+    <!-- 1. GENERAL PANEL -->
+    <div id="panel-general" class="admin-panel active">
+      <form id="form-general" onsubmit="saveSettings(event, 'general')">
+        <div class="glass-panel settings-card">
+          <div class="settings-card-header">
+            <i class="fa-solid fa-briefcase"></i>
+            <h3>Brand & Coordinate Settings</h3>
+          </div>
+          
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Business Name</label>
+              <input type="text" name="businessName" class="form-input" value="<%= settings.general.businessName %>" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Brand Slogan</label>
+              <input type="text" name="slogan" class="form-input" value="<%= settings.general.slogan %>" required>
+            </div>
+          </div>
+          
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label">Contact Email Address</label>
+              <input type="email" name="contactEmail" class="form-input" value="<%= settings.general.contactEmail %>" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Phone Number</label>
+              <input type="text" name="contactPhone" class="form-input" value="<%= settings.general.contactPhone %>" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Office Physical Address</label>
+              <input type="text" name="contactAddress" class="form-input" value="<%= settings.general.contactAddress %>" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel settings-card">
+          <div class="settings-card-header">
+            <i class="fa-solid fa-image"></i>
+            <h3>Logo Customization</h3>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label">Logo Display Type</label>
+              <select id="logoTypeSelect" name="logoType" class="form-input" style="height: 48px;" onchange="handleLogoTypeChange(this.value)">
+                <option value="icon" <%= settings.general.logoType === 'icon' ? 'selected' : '' %>>Font Awesome Icon</option>
+                <option value="image" <%= settings.general.logoType === 'image' ? 'selected' : '' %>>Custom Uploaded Image</option>
+              </select>
+            </div>
+            <div class="form-group" id="logo-icon-class-group">
+              <label class="form-label">Font Awesome Icon Class</label>
+              <input type="text" id="logoIconClassInput" name="logoIconClass" class="form-input" value="<%= settings.general.logoIconClass || 'fa-solid fa-microchip' %>" placeholder="e.g. fa-solid fa-microchip" oninput="updateLogoPreview()">
+              <p style="font-size:0.78rem; color: var(--text-muted); margin-top:6px;">Browse icons at <a href="https://fontawesome.com/icons" target="_blank" style="color:var(--color-primary);">fontawesome.com/icons</a></p>
+            </div>
+            <div class="form-group" id="logo-image-url-group">
+              <label class="form-label">Upload Custom Logo Image</label>
+              <input type="hidden" id="logoImageUrlInput" name="logoImageUrl" value="<%= settings.general.logoImageUrl || '' %>">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <input type="file" id="logoFileInput" accept="image/*" class="form-input" style="padding-top: 8px; flex: 1; margin-bottom: 0;" onchange="autoUploadLogoFile()">
+              </div>
+              <p style="font-size:0.78rem; color: var(--text-muted); margin-top:6px;">Select any image (PNG, JPG, SVG, WebP) to upload and update the logo instantly.</p>
+            </div>
+          </div>
+
+          <!-- Live Logo Preview -->
+          <div style="margin-top: 20px; padding: 20px 24px; background: var(--bg-app); border-radius: var(--radius-md); border: 1px dashed var(--border-color);">
+            <p style="font-size:0.8rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;"><i class="fa-solid fa-eye"></i> Live Logo Preview</p>
+            <div id="logo-preview-area" style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.4rem; background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+              <span id="logo-preview-icon" style="-webkit-text-fill-color: initial; font-size:1.7rem;">
+                <i class="<%= settings.general.logoIconClass || 'fa-solid fa-microchip' %>"></i>
+              </span>
+              <span id="logo-preview-name" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;"><%= settings.general.businessName %></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel settings-card">
+          <div class="settings-card-header">
+            <i class="fa-solid fa-share-nodes"></i>
+            <h3>Social Media Links</h3>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Facebook Profile Link</label>
+              <input type="text" name="facebook" class="form-input" value="<%= settings.general.facebook %>">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Twitter / X Profile Link</label>
+              <input type="text" name="twitter" class="form-input" value="<%= settings.general.twitter %>">
+            </div>
+            <div class="form-group">
+              <label class="form-label">LinkedIn URL</label>
+              <input type="text" name="linkedin" class="form-input" value="<%= settings.general.linkedin %>">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Instagram Link</label>
+              <input type="text" name="instagram" class="form-input" value="<%= settings.general.instagram %>">
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel settings-card">
+          <div class="settings-card-header">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Admin Authentication Lock</h3>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Admin Username</label>
+              <input type="text" name="adminUsername" class="form-input" value="<%= settings.admin.username %>" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Admin Password</label>
+              <input type="password" name="adminPassword" class="form-input" placeholder="Enter password" value="<%= settings.admin.password %>" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-actions-bar">
+          <span class="save-notify-msg" id="msg-general"></span>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save General Settings</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. SERVICES CONFIGURATOR PANEL -->
+    <div id="panel-services" class="admin-panel">
+      <form id="form-services" onsubmit="saveSettings(event, 'services')">
+        
+        <% Object.keys(settings.services).forEach(catId => { 
+           const cat = settings.services[catId];
+        %>
+          <div class="glass-panel settings-card">
+            <div class="settings-card-header">
+              <span style="font-size: 1.4rem;"><%= cat.icon %></span>
+              <h3><%= cat.title %> Segment</h3>
+            </div>
+            
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Category Title</label>
+                <input type="text" name="services_<%= catId %>_title" class="form-input" value="<%= cat.title %>" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category Tagline</label>
+                <input type="text" name="services_<%= catId %>_tagline" class="form-input" value="<%= cat.tagline %>" required>
+              </div>
+            </div>
+
+            <h4 style="font-size: 1rem; margin-bottom: 15px; color: var(--color-primary);"><i class="fa-solid fa-list"></i> Service Items Included:</h4>
+            <div id="service-items-container-<%= catId %>">
+              <% cat.services.forEach((service, index) => { %>
+                <div class="service-edit-subcard" data-cat-id="<%= catId %>" data-index="<%= index %>">
+                  <div class="form-grid-3">
+                    <div class="form-group" style="grid-column: span 2;">
+                      <label class="form-label">Service Title</label>
+                      <input type="text" class="form-input item-title" value="<%= service.title %>" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Emoji Icon</label>
+                      <input type="text" class="form-input item-icon" value="<%= service.icon %>" required>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Service Description</label>
+                    <textarea class="form-input item-desc" required><%= service.desc %></textarea>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+
+        <div class="admin-actions-bar">
+          <span class="save-notify-msg" id="msg-services"></span>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Services Grid</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3. CONSULTANT PROFILE PANEL -->
+    <div id="panel-consultant" class="admin-panel">
+      <form id="form-consultant" onsubmit="saveSettings(event, 'consultant')">
+        <div class="glass-panel settings-card">
+          <div class="settings-card-header">
+            <i class="fa-solid fa-user-tie"></i>
+            <h3>Consultant Profile Configurator</h3>
+          </div>
+          
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Consultant Full Name</label>
+              <input type="text" name="name" class="form-input" value="<%= settings.consultant.name %>" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Professional Role / Title</label>
+              <input type="text" name="title" class="form-input" value="<%= settings.consultant.title %>" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Professional Biography</label>
+            <textarea name="bio" class="form-input" style="min-height: 140px;" required><%= settings.consultant.bio %></textarea>
+          </div>
+        </div>
+
+        <div class="glass-panel settings-card">
+          <div class="settings-card-header">
+            <i class="fa-solid fa-ribbon"></i>
+            <h3>Credentials & Badges</h3>
+          </div>
+          
+          <div id="badges-list-container">
+            <% settings.consultant.badges.forEach(badge => { %>
+              <div class="list-editor-item">
+                <input type="text" class="form-input badge-item-input" value="<%= badge %>" required>
+                <button type="button" class="btn-icon-del" onclick="removeListItem(this)"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            <% }) %>
+          </div>
+          <button type="button" class="btn-add-item" onclick="addNewListItem('badges-list-container', 'badge-item-input', 'Add credential text')">
+            <i class="fa-solid fa-plus"></i> Add Credential Badge
+          </button>
+        </div>
+
+        <div class="glass-panel settings-card">
+          <div class="settings-card-header">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>Core Expertise bullet points</h3>
+          </div>
+          
+          <div id="topics-list-container">
+            <% settings.consultant.expertTopics.forEach(topic => { %>
+              <div class="list-editor-item">
+                <input type="text" class="form-input topic-item-input" value="<%= topic %>" required>
+                <button type="button" class="btn-icon-del" onclick="removeListItem(this)"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            <% }) %>
+          </div>
+          <button type="button" class="btn-add-item" onclick="addNewListItem('topics-list-container', 'topic-item-input', 'Add Topic: Explanation...')">
+            <i class="fa-solid fa-plus"></i> Add Advisory Topic
+          </button>
+        </div>
+
+        <div class="admin-actions-bar">
+          <span class="save-notify-msg" id="msg-consultant"></span>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Consultant Profile</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 4. ACADEMY HUB PANEL -->
+    <div id="panel-academy" class="admin-panel">
+      <form id="form-academy" onsubmit="saveSettings(event, 'academy')">
+        
+        <div id="courses-settings-container">
+          <% settings.courses.forEach((course, courseIndex) => { %>
+            <div class="glass-panel settings-card course-config-item" data-index="<%= courseIndex %>">
+              <div class="settings-card-header">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>Course Details: <%= course.title %></h3>
+              </div>
+              
+              <div class="form-grid-3">
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Course Title</label>
+                  <input type="text" class="form-input course-title" value="<%= course.title %>" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Duration</label>
+                  <input type="text" class="form-input course-duration" value="<%= course.duration %>" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Course Description</label>
+                <textarea class="form-input course-desc" style="min-height: 100px;" required><%= course.desc %></textarea>
+              </div>
+
+              <h4 style="font-size: 0.95rem; margin-bottom: 10px; color: var(--color-secondary);">Outline Bullets:</h4>
+              <div class="course-bullets-container" id="course-bullets-<%= courseIndex %>">
+                <% course.bullets.forEach(bullet => { %>
+                  <div class="list-editor-item">
+                    <input type="text" class="form-input bullet-item-input" value="<%= bullet %>" required>
+                    <button type="button" class="btn-icon-del" onclick="removeListItem(this)"><i class="fa-regular fa-trash-can"></i></button>
+                  </div>
+                <% }) %>
+              </div>
+              <button type="button" class="btn-add-item" style="max-width: 250px;" onclick="addNewListItem('course-bullets-<%= courseIndex %>', 'bullet-item-input', 'Outline feature description')">
+                <i class="fa-solid fa-plus"></i> Add Outline Bullet
+              </button>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="admin-actions-bar">
+          <span class="save-notify-msg" id="msg-academy"></span>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Academy Courses</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 5. INQUIRIES INBOX PANEL -->
+    <div id="panel-inquiries" class="admin-panel">
+      <div class="glass-panel settings-card">
+        <div class="settings-card-header">
+          <i class="fa-solid fa-inbox"></i>
+          <h3>General inquiries Inbox</h3>
+        </div>
+        
+        <% if (inquiries.length === 0) { %>
+          <div style="text-align: center; padding: 60px 0; color: var(--text-muted);">
+            <i class="fa-regular fa-envelope" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+            <h4>Inbox is clean</h4>
+            <p>No queries or café registrations have been submitted yet.</p>
+          </div>
+        <% } else { %>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <% inquiries.forEach(inq => { %>
+              <div class="inquiry-card" data-inquiry-id="<%= inq.id %>">
+                <div class="inquiry-meta">
+                  <span><i class="fa-regular fa-user"></i> <strong><%= inq.name %></strong> (<%= inq.email %>)</span>
+                  <span><i class="fa-regular fa-calendar"></i> <%= new Date(inq.createdAt).toLocaleString() %></span>
+                </div>
+                <div class="inquiry-subject">
+                  <span class="badge" style="margin-right: 10px;"><%= inq.service %></span>
+                  <%= inq.subject %>
+                </div>
+                <div class="inquiry-body"><%= inq.message %></div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Client JavaScript logic for admin page tab toggles and AJAX saves -->
+<script>
+  // --- 1. Panel Toggling ---
+  function switchPanel(event, panelId) {
+    // Style active tab button
+    const tabs = document.querySelectorAll('.admin-tab-btn');
+    tabs.forEach(tab => tab.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Display active panel
+    const panels = document.querySelectorAll('.admin-panel');
+    panels.forEach(panel => panel.classList.remove('active'));
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  // --- Logo Form Toggling ---
+  function handleLogoTypeChange(type) {
+    const iconGroup = document.getElementById('logo-icon-class-group');
+    const imageGroup = document.getElementById('logo-image-url-group');
+    if (type === 'image') {
+      iconGroup.style.display = 'none';
+      imageGroup.style.display = 'block';
+    } else {
+      iconGroup.style.display = 'block';
+      imageGroup.style.display = 'none';
+    }
+    updateLogoPreview();
+  }
+
+  // --- Live Logo Preview Updater ---
+  function updateLogoPreview() {
+    const type = document.getElementById('logoTypeSelect').value;
+    const previewIcon = document.getElementById('logo-preview-icon');
+    const businessNameInput = document.querySelector('input[name="businessName"]');
+    const previewName = document.getElementById('logo-preview-name');
+
+    // Update business name in preview
+    if (businessNameInput && previewName) {
+      previewName.textContent = businessNameInput.value || 'Your Business';
+    }
+
+    if (type === 'image') {
+      const imageUrl = document.getElementById('logoImageUrlInput').value.trim();
+      if (imageUrl) {
+        previewIcon.innerHTML = `<img src="${imageUrl}" alt="Logo" style="height:32px; width:auto; object-fit:contain; vertical-align:middle; border-radius:4px;">`;
+      } else {
+        previewIcon.innerHTML = '<i class="fa-solid fa-image" style="opacity:0.4;"></i>';
+      }
+    } else {
+      const iconClass = document.getElementById('logoIconClassInput').value.trim() || 'fa-solid fa-microchip';
+      previewIcon.innerHTML = `<i class="${iconClass}"></i>`;
+    }
+  }
+
+  // --- Logo File Auto-Upload and Save Handling ---
+  async function autoUploadLogoFile() {
+    const fileInput = document.getElementById('logoFileInput');
+    const urlInput = document.getElementById('logoImageUrlInput');
+    const notifyEl = document.getElementById('msg-general');
+
+    if (!fileInput.files || fileInput.files.length === 0) {
+      return;
+    }
+
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append('logoFile', file);
+
+    fileInput.disabled = true;
+    notifyEl.style.color = 'var(--text-secondary)';
+    notifyEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading logo...';
+
+    try {
+      // 1. Upload the file
+      const uploadResponse = await fetch('/admin/logo/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      const uploadResult = await uploadResponse.json();
+
+      if (!uploadResponse.ok || !uploadResult.success) {
+        throw new Error(uploadResult.error || 'Failed to upload image file.');
+      }
+
+      // Update local input and preview
+      urlInput.value = uploadResult.logoPath;
+      updateLogoPreview();
+
+      notifyEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving logo settings...';
+
+      // 2. Save settings automatically
+      const saveResponse = await fetch('/admin/settings/save', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          general: {
+            logoType: 'image',
+            logoImageUrl: uploadResult.logoPath
+          }
+        })
+      });
+
+      const saveResult = await saveResponse.json();
+
+      if (saveResponse.ok && saveResult.success) {
+        notifyEl.style.color = 'var(--color-tertiary)';
+        notifyEl.innerHTML = '<i class="fa-solid fa-check"></i> Logo updated and saved live!';
+        
+        // Refresh page after delay to reload EJS config context cleanly
+        setTimeout(() => {
+          window.location.reload();
+        }, 1200);
+      } else {
+        throw new Error(saveResult.error || 'Failed to save logo settings.');
+      }
+
+    } catch (err) {
+      console.error(err);
+      notifyEl.style.color = 'var(--color-secondary)';
+      notifyEl.innerHTML = `<i class="fa-solid fa-xmark"></i> ${err.message || 'Error updating logo.'}`;
+    } finally {
+      fileInput.disabled = false;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const logoTypeSelect = document.getElementById('logoTypeSelect');
+    if (logoTypeSelect) {
+      handleLogoTypeChange(logoTypeSelect.value);
+    }
+    // Also wire business name changes into preview
+    const businessNameInput = document.querySelector('input[name="businessName"]');
+    if (businessNameInput) {
+      businessNameInput.addEventListener('input', updateLogoPreview);
+    }
+  });
+
+  // --- 2. List Editor Item Helpers (Dynamic Array Builder) ---
+  function removeListItem(button) {
+    const row = button.closest('.list-editor-item');
+    row.remove();
+  }
+
+  function addNewListItem(containerId, inputClass, placeholderText) {
+    const container = document.getElementById(containerId);
+    
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('list-editor-item');
+    
+    wrapper.innerHTML = `
+      <input type="text" class="form-input ${inputClass}" placeholder="${placeholderText}" required>
+      <button type="button" class="btn-icon-del" onclick="removeListItem(this)"><i class="fa-regular fa-trash-can"></i></button>
+    `;
+    
+    container.appendChild(wrapper);
+  }
+
+  // --- 3. Save Settings AJAX Handlers ---
+  async function saveSettings(event, sectionName) {
+    event.preventDefault();
+    
+    const form = event.target;
+    const notifyEl = document.getElementById(`msg-${sectionName}`);
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    notifyEl.style.color = 'var(--text-secondary)';
+    notifyEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving changes...';
+    submitBtn.disabled = true;
+
+    // Gather data payload based on section
+    let payload = {};
+
+    if (sectionName === 'general') {
+      const formData = new FormData(form);
+      payload = {
+        general: {
+          businessName: formData.get('businessName'),
+          slogan: formData.get('slogan'),
+          contactEmail: formData.get('contactEmail'),
+          contactPhone: formData.get('contactPhone'),
+          contactAddress: formData.get('contactAddress'),
+          logoType: formData.get('logoType'),
+          logoIconClass: formData.get('logoIconClass'),
+          logoImageUrl: formData.get('logoImageUrl'),
+          facebook: formData.get('facebook'),
+          twitter: formData.get('twitter'),
+          linkedin: formData.get('linkedin'),
+          instagram: formData.get('instagram')
+        },
+        admin: {
+          username: formData.get('adminUsername'),
+          password: formData.get('adminPassword')
+        }
+      };
+    } 
+    else if (sectionName === 'consultant') {
+      const formData = new FormData(form);
+      
+      // Get array elements
+      const badges = [];
+      form.querySelectorAll('.badge-item-input').forEach(input => {
+        if (input.value.trim() !== '') badges.push(input.value.trim());
+      });
+
+      const expertTopics = [];
+      form.querySelectorAll('.topic-item-input').forEach(input => {
+        if (input.value.trim() !== '') expertTopics.push(input.value.trim());
+      });
+
+      payload = {
+        consultant: {
+          name: formData.get('name'),
+          title: formData.get('title'),
+          bio: formData.get('bio'),
+          badges,
+          expertTopics
+        }
+      };
+    } 
+    else if (sectionName === 'services') {
+      // Gather dynamic structure for services
+      const services = {};
+      const serviceCards = form.querySelectorAll('.service-edit-subcard');
+      
+      // Initialize service categories structure from static elements titles
+      const energyTitle = form.querySelector('input[name="services_energy-tech_title"]').value;
+      const energyTagline = form.querySelector('input[name="services_energy-tech_tagline"]').value;
+      const digitalTitle = form.querySelector('input[name="services_digital-creative_title"]').value;
+      const digitalTagline = form.querySelector('input[name="services_digital-creative_tagline"]').value;
+      const spaceTitle = form.querySelector('input[name="services_space-design_title"]').value;
+      const spaceTagline = form.querySelector('input[name="services_space-design_tagline"]').value;
+
+      services['energy-tech'] = { title: energyTitle, tagline: energyTagline, accentColor: 'blue', icon: '⚡', services: [] };
+      services['digital-creative'] = { title: digitalTitle, tagline: digitalTagline, accentColor: 'purple', icon: '🌐', services: [] };
+      services['space-design'] = { title: spaceTitle, tagline: spaceTagline, accentColor: 'green', icon: '🏡', services: [] };
+
+      serviceCards.forEach(card => {
+        const catId = card.getAttribute('data-cat-id');
+        const title = card.querySelector('.item-title').value;
+        const icon = card.querySelector('.item-icon').value;
+        const desc = card.querySelector('.item-desc').value;
+
+        services[catId].services.push({ title, icon, desc });
+      });
+
+      payload = { services };
+    } 
+    else if (sectionName === 'academy') {
+      const courses = [];
+      const courseCards = form.querySelectorAll('.course-config-item');
+
+      courseCards.forEach(card => {
+        const index = card.getAttribute('data-index');
+        const title = card.querySelector('.course-title').value;
+        const duration = card.querySelector('.course-duration').value;
+        const desc = card.querySelector('.course-desc').value;
+        
+        // Grab bullets
+        const bullets = [];
+        card.querySelectorAll('.bullet-item-input').forEach(bInput => {
+          if (bInput.value.trim() !== '') bullets.push(bInput.value.trim());
+        });
+
+        // Retain classes
+        const accentClass = index === '0' ? 'primary' : 'solar';
+
+        courses.push({ title, duration, accentClass, desc, bullets });
+      });
+
+      payload = { courses };
+    }
+
+    try {
+      const response = await fetch('/admin/settings/save', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        notifyEl.style.color = 'var(--color-tertiary)';
+        notifyEl.innerHTML = '<i class="fa-solid fa-check"></i> Changes saved and reflected live!';
+        
+        // Refresh page after delay to reload EJS config context cleanly
+        setTimeout(() => {
+          window.location.reload();
+        }, 1200);
+
+      } else {
+        notifyEl.style.color = 'var(--color-secondary)';
+        notifyEl.innerHTML = `<i class="fa-solid fa-xmark"></i> ${result.error || 'Failed to save settings.'}`;
+        submitBtn.disabled = false;
+      }
+    } catch (err) {
+      notifyEl.style.color = 'var(--color-secondary)';
+      notifyEl.innerHTML = '<i class="fa-solid fa-xmark"></i> Connection error.';
+      submitBtn.disabled = false;
+    }
+  }
+</script>
+
+<%- include('partials/footer') %>

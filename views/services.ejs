@@ -1,0 +1,227 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<!-- CSS Links -->
+<link rel="stylesheet" href="/css/services.css">
+
+<main>
+  <!-- Services Hero Section -->
+  <section class="services-hero services-hero-<%= category.accentColor %>">
+    <div class="container reveal active">
+      <div class="badge <%= categoryId === 'energy-tech' ? 'badge-solar' : (categoryId === 'space-design' ? 'badge-green' : '') %>">
+        <%= category.icon %> <%= category.title %>
+      </div>
+      <h1>We Specialize In <span><%= category.title.split(' ').slice(0, 2).join(' ') %></span></h1>
+      <p><%= category.tagline %></p>
+    </div>
+  </section>
+
+  <!-- Services Detailed Grid -->
+  <section class="container" style="padding-bottom: 80px;">
+    <div class="services-grid">
+      <% category.services.forEach(service => { %>
+        <div class="glass-panel service-item-card reveal">
+          <div class="service-icon-box">
+            <span style="font-size: 1.8rem;"><%= service.icon %></span>
+          </div>
+          <div class="service-details">
+            <h3><%= service.title %></h3>
+            <p><%= service.desc %></p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Conditionally Render Interactive Solar Calculator for Energy & Tech -->
+  <% if (categoryId === 'energy-tech') { %>
+    <section class="calculator-section" id="solar-calculator">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="badge badge-solar"><i class="fa-solid fa-calculator"></i> Smart Energy Tool</div>
+          <h2>Solar Load & Battery Calculator</h2>
+          <p>Estimate your daily power demands and get an instant engineering recommendation for your home or office inverter system setup.</p>
+        </div>
+
+        <div class="calculator-container reveal">
+          <!-- Calculator Input Form -->
+          <div class="glass-panel calculator-card">
+            <div class="calculator-intro">
+              <h3>Appliance Configuration</h3>
+              <p>Specify the quantity, average wattage, and active running hours for each appliance in your space.</p>
+            </div>
+
+            <div class="appliance-list">
+              <!-- Header Row -->
+              <div class="appliance-row appliance-header">
+                <div>Appliance Type</div>
+                <div style="text-align: center;">Wattage (W)</div>
+                <div style="text-align: center;">Qty</div>
+                <div style="text-align: center;">Hours / Day</div>
+              </div>
+
+              <!-- Appliance 1: Lights -->
+              <div class="appliance-row" data-wattage="15">
+                <div class="appliance-name">
+                  <span>LED Light Bulbs</span>
+                  <span>Average 10W - 25W</span>
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-watts" value="15" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-qty" value="10" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-hours" value="8" min="0" max="24">
+                </div>
+              </div>
+
+              <!-- Appliance 2: Fans -->
+              <div class="appliance-row" data-wattage="65">
+                <div class="appliance-name">
+                  <span>Standing / Ceiling Fans</span>
+                  <span>Average 50W - 80W</span>
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-watts" value="65" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-qty" value="4" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-hours" value="12" min="0" max="24">
+                </div>
+              </div>
+
+              <!-- Appliance 3: TV -->
+              <div class="appliance-row" data-wattage="100">
+                <div class="appliance-name">
+                  <span>Smart LED TV / Soundbar</span>
+                  <span>Average 80W - 150W</span>
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-watts" value="100" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-qty" value="2" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-hours" value="6" min="0" max="24">
+                </div>
+              </div>
+
+              <!-- Appliance 4: Computers -->
+              <div class="appliance-row" data-wattage="90">
+                <div class="appliance-name">
+                  <span>Laptops & Computers</span>
+                  <span>Average 60W - 150W</span>
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-watts" value="90" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-qty" value="3" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-hours" value="8" min="0" max="24">
+                </div>
+              </div>
+
+              <!-- Appliance 5: Refrigerator -->
+              <div class="appliance-row" data-wattage="250">
+                <div class="appliance-name">
+                  <span>Refrigerators / Freezers</span>
+                  <span>Inverter rating approx 150W - 400W</span>
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-watts" value="250" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-qty" value="1" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-hours" value="24" min="0" max="24">
+                </div>
+              </div>
+
+              <!-- Appliance 6: Air Conditioner -->
+              <div class="appliance-row" data-wattage="1200">
+                <div class="appliance-name">
+                  <span>Air Conditioner (1.5 HP)</span>
+                  <span>Inverter ACs range 900W - 1800W</span>
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-watts" value="1200" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-qty" value="0" min="0">
+                </div>
+                <div>
+                  <input type="number" class="appliance-input calc-input calc-hours" value="4" min="0" max="24">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculator Results Sidebar -->
+          <div class="glass-panel calculator-results glow-blue">
+            <div class="results-header">
+              <h3>System Assessment</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Estimated requirements for uninterrupted power</p>
+            </div>
+
+            <div class="results-grid">
+              <div class="result-item">
+                <span class="result-label">Peak Concurrent Load:</span>
+                <span class="result-value" id="total-load">0 W</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Daily Energy Required:</span>
+                <span class="result-value" id="daily-energy">0.00 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Recommended Inverter:</span>
+                <span class="result-value" id="inverter-size" style="color: var(--color-primary);">0.0 kW</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Battery Capacity (LiFePO4):</span>
+                <span class="result-value" id="battery-size" style="color: var(--color-primary);">0.00 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Min Solar Panel Array:</span>
+                <span class="result-value" id="solar-panel" style="color: var(--color-primary);">0 Watts</span>
+              </div>
+            </div>
+
+            <div class="calculator-cta-box">
+              <p>Ready to deploy standard off-grid power?</p>
+              <a href="/consult?service=solar-energy#booking-section" class="btn btn-primary" style="width: 100%;">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Book Energy Consult
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Script specifically for the solar load math operations -->
+    <script src="/js/solar-calc.js"></script>
+  <% } %>
+
+  <!-- Bottom Global CTA -->
+  <section class="section-padding" style="text-align: center;">
+    <div class="container reveal">
+      <h2>Have a Custom Project in Mind?</h2>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 15px auto 30px auto;">
+        We design, build, and configure systems tailored to your budget and aesthetic goals. Reach out to our design and engineering desks today.
+      </p>
+      <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="/contact" class="btn btn-primary">Contact Engineering Desk</a>
+        <a href="/consult#booking-section" class="btn btn-outline">Schedule Consultation</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

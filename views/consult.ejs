@@ -1,0 +1,221 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<!-- CSS Link for Consultation -->
+<link rel="stylesheet" href="/css/consult.css">
+
+<main>
+  <!-- Hero / Consultant Profile -->
+  <section class="container consult-hero reveal active">
+    <div class="glass-panel consult-profile-card glow-blue">
+      <div class="badge"><i class="fa-solid fa-user-tie"></i> Lead Consultant</div>
+      <h1 style="margin-top: 15px;"><%= settings.consultant.name %></h1>
+      <p style="color: var(--color-primary); font-weight: 600; font-size: 1.05rem;"><%= settings.consultant.title %></p>
+      
+      <div class="consultant-badge-group">
+        <% settings.consultant.badges.forEach((badge, index) => { 
+             let iconClass = 'fa-solid fa-graduation-cap';
+             let bgStyle = 'background: hsla(210, 100%, 55%, 0.05);';
+             if (index === 1) {
+               iconClass = 'fa-solid fa-award';
+               bgStyle = 'background: hsla(38, 100%, 55%, 0.05);';
+             } else if (index >= 2) {
+               iconClass = 'fa-solid fa-briefcase';
+               bgStyle = 'background: hsla(152, 68%, 50%, 0.05);';
+             }
+        %>
+          <span class="badge" style="<%= bgStyle %> text-transform: none;"><i class="<%= iconClass %>"></i> <%= badge %></span>
+        <% }) %>
+      </div>
+
+      <p class="consult-bio-text">
+        <%= settings.consultant.bio %>
+      </p>
+
+      <ul class="expert-topics">
+        <% settings.consultant.expertTopics.forEach(topic => { 
+             const colonIdx = topic.indexOf(':');
+             let boldPart = '';
+             let restPart = topic;
+             if (colonIdx !== -1) {
+               boldPart = topic.substring(0, colonIdx + 1);
+               restPart = topic.substring(colonIdx + 1);
+             }
+        %>
+          <li><i class="fa-solid fa-circle-check"></i> <strong><%= boldPart %></strong><%= restPart %></li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <div class="badge badge-solar"><i class="fa-solid fa-graduation-cap"></i> Academy Hub</div>
+      <h2 style="font-size: 2.2rem; margin-top: 15px; margin-bottom: 20px;">ICT & Skill Development</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">
+        We train students, professionals, and corporate cohorts in practical, hands-on technologies designed to match current industry demands and operational workflows.
+      </p>
+      
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <a href="#training-section" class="btn btn-outline" style="align-self: flex-start;">
+          <i class="fa-solid fa-book-open"></i> Browse Academy Courses
+        </a>
+        <a href="#booking-section" class="btn btn-primary" style="align-self: flex-start;">
+          <i class="fa-regular fa-calendar-check"></i> Book Consultation Session
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Calendar Booking Section -->
+  <section class="booking-section" id="booking-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge"><i class="fa-solid fa-calendar-days"></i> Booking System</div>
+        <h2>Schedule Your consultation</h2>
+        <p>Select an available date and time slot below to secure a one-on-one virtual or physical consultation with Dr. Helena Vance.</p>
+      </div>
+
+      <div class="booking-grid reveal">
+        <!-- Calendar Selection Column -->
+        <div class="glass-panel calendar-card glow-blue">
+          <div class="calendar-header">
+            <span class="calendar-title" id="calendar-title">Month Year</span>
+            <div style="display: flex; gap: 10px;">
+              <button class="calendar-nav-btn" id="prev-month" aria-label="Previous Month"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="calendar-nav-btn" id="next-month" aria-label="Next Month"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="calendar-day-label">Sun</div>
+            <div class="calendar-day-label">Mon</div>
+            <div class="calendar-day-label">Tue</div>
+            <div class="calendar-day-label">Wed</div>
+            <div class="calendar-day-label">Thu</div>
+            <div class="calendar-day-label">Fri</div>
+            <div class="calendar-day-label">Sat</div>
+          </div>
+          
+          <!-- Days populated dynamically by JS -->
+          <div class="calendar-grid" id="calendar-days" style="margin-top: 8px;"></div>
+
+          <!-- Time Slots section revealed upon date select -->
+          <div class="slots-container" id="slots-section" style="display: none;">
+            <h4 style="font-size: 1rem;"><i class="fa-regular fa-clock"></i> Available Hours</h4>
+            <div class="slots-grid" id="slots-grid">
+              <!-- Filled dynamically by API check -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Appointment Inputs Form Column -->
+        <div class="glass-panel booking-form-card" style="min-height: 400px; display: flex; flex-direction: column; justify-content: center;">
+          <!-- Success Indicator -->
+          <div class="booking-success-overlay" id="success-overlay">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h3>Session Scheduled!</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Your booking has been successfully recorded in our system.</p>
+            
+            <div class="success-details">
+              <div class="success-row"><span class="success-label">Booking ID:</span><span class="success-val" id="success-ref">REF-000</span></div>
+              <div class="success-row"><span class="success-label">Date:</span><span class="success-val" id="success-date">Date</span></div>
+              <div class="success-row"><span class="success-label">Time Slot:</span><span class="success-val" id="success-time">Time</span></div>
+              <div class="success-row"><span class="success-label">Type:</span><span class="success-val" id="success-category">Type</span></div>
+              <div class="success-row"><span class="success-label">Name:</span><span class="success-val" id="success-name">Client Name</span></div>
+            </div>
+            
+            <a href="/bookings" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-list-check"></i> Manage Bookings</a>
+          </div>
+
+          <!-- Placeholder when no date/time is selected -->
+          <div id="form-placeholder" class="form-placeholder">
+            <i class="fa-regular fa-calendar-plus"></i>
+            <h3>No Date Selected</h3>
+            <p>Please click an available date on the calendar, then select a time slot to fill in details.</p>
+          </div>
+
+          <!-- Form inputs -->
+          <form id="booking-form" style="display: none;">
+            <h3 style="margin-bottom: 8px;">Confirm Details</h3>
+            <p id="booking-preview-text" style="color: var(--color-primary); font-size: 0.9rem; margin-bottom: 20px; font-weight: 500;"></p>
+
+            <input type="hidden" id="form-date">
+            <input type="hidden" id="form-time">
+
+            <div class="form-group">
+              <label for="client-name" class="form-label">Full Name</label>
+              <input type="text" id="client-name" class="form-input" placeholder="e.g. John Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="client-email" class="form-label">Email Address</label>
+              <input type="email" id="client-email" class="form-input" placeholder="e.g. john@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="client-phone" class="form-label">Phone Number</label>
+              <input type="tel" id="client-phone" class="form-input" placeholder="e.g. +234 803 123 4567" required>
+            </div>
+
+            <div class="form-group">
+              <label for="client-category" class="form-label">Consultation Category</label>
+              <select id="client-category" class="form-input" style="background: var(--bg-app); cursor: pointer;" required>
+                <option value="Strategic Business Consultation">Strategic Business Consultation</option>
+                <option value="Solar & Energy System Audit">Solar & Energy System Audit</option>
+                <option value="ICT Training Enrollment Details">ICT Training Academy Details</option>
+                <option value="General Project Consultation">General Project Consultation</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="client-notes" class="form-label">Project Details / Goals (Optional)</label>
+              <textarea id="client-notes" class="form-input" placeholder="Briefly describe your objectives or questions..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 10px;">Confirm Appointment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academy Training Catalog Section -->
+  <section class="section-padding" id="training-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge badge-solar"><i class="fa-solid fa-graduation-cap"></i> Academics</div>
+        <h2>Skill Training Programs</h2>
+        <p>Enroll in one of our practical engineering or digital courses designed to jumpstart careers and upgrade skillsets.</p>
+      </div>
+
+      <div class="training-grid">
+        <% settings.courses.forEach((course, courseIndex) => { %>
+          <div class="glass-panel course-card reveal">
+            <div>
+              <div class="course-header">
+                <h3><%= course.title %></h3>
+                <span class="badge <%= course.accentClass === 'primary' ? '' : 'badge-solar' %>" 
+                      style="<%= course.accentClass === 'primary' ? 'color: var(--color-primary); background: rgba(var(--color-primary-rgb), 0.1);' : '' %>">
+                  <%= course.duration %>
+                </span>
+              </div>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                <%= course.desc %>
+              </p>
+              <ul class="course-features">
+                <% course.bullets.forEach(bullet => { %>
+                  <li><i class="fa-solid fa-circle-check"></i> <%= bullet %></li>
+                <% }) %>
+              </ul>
+            </div>
+            <a href="/consult?service=training#booking-section" class="btn btn-outline" style="width: 100%; text-align: center;"><i class="fa-solid fa-circle-info"></i> Inquire About Enrollment</a>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Load Calendar Scripts -->
+<script src="/js/calendar.js"></script>
+
+<%- include('partials/footer') %>

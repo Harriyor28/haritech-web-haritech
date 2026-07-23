@@ -1,0 +1,194 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<!-- CSS Link for Dashboard -->
+<link rel="stylesheet" href="/css/admin.css">
+
+<main class="container">
+  <!-- Header / Intro -->
+  <section class="admin-hero reveal active">
+    <div class="badge"><i class="fa-solid fa-gauge-high"></i> Dashboard</div>
+    <h1 style="margin-top: 15px;">Appointment Manager</h1>
+    <p style="color: var(--text-secondary); max-width: 600px; margin: 10px auto 0 auto;">
+      Track scheduled service requests, strategic consultations, and training enrollment appointments.
+    </p>
+  </section>
+
+  <!-- Filter Search Card -->
+  <section class="glass-panel search-box-card reveal">
+    <div class="form-group" style="margin-bottom: 0;">
+      <label for="search-input" class="form-label">Search Bookings</label>
+      <div class="search-box-wrapper">
+        <input type="text" id="search-input" class="form-input" placeholder="Type Reference ID (e.g. HB-591830) or client name...">
+        <button class="btn btn-outline" id="search-clear-btn" style="padding: 12px 18px;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bookings Dashboard Panel -->
+  <section class="glass-panel dashboard-card reveal">
+    <div class="dashboard-header-row">
+      <h3>Active Bookings Directory</h3>
+      <span class="badge badge-solar" id="booking-count-badge"><%= bookings.length %> total entries</span>
+    </div>
+
+    <table class="bookings-table">
+      <thead>
+        <tr>
+          <th>Reference ID</th>
+          <th>Client Details</th>
+          <th>Category</th>
+          <th>Schedule Date</th>
+          <th>Time Slot</th>
+          <th>Status</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="bookings-table-body">
+        <% if (bookings.length === 0) { %>
+          <tr class="empty-row">
+            <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 40px 0;">
+              <i class="fa-regular fa-folder-open" style="font-size: 2.5rem; display: block; margin-bottom: 12px; opacity: 0.5;"></i>
+              No appointments have been booked yet.
+            </td>
+          </tr>
+        <% } else { %>
+          <% bookings.forEach(booking => { %>
+            <tr data-booking-id="<%= booking.id %>" class="booking-row">
+              <td data-label="Ref ID" style="font-family: monospace; font-weight: 700; font-size: 0.95rem; color: var(--color-primary);">
+                <%= booking.id %>
+              </td>
+              <td data-label="Client">
+                <div style="font-weight: 600;"><%= booking.name %></div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);"><%= booking.email %> | <%= booking.phone %></div>
+              </td>
+              <td data-label="Category" style="font-size: 0.9rem;">
+                <%= booking.category %>
+              </td>
+              <td data-label="Date" style="font-weight: 600;">
+                <%= booking.date %>
+              </td>
+              <td data-label="Time" style="color: var(--color-secondary); font-weight: 600;">
+                <%= booking.time %>
+              </td>
+              <td data-label="Status" class="status-cell">
+                <span class="status-badge <%= booking.status %>">
+                  <i class="fa-solid <%= booking.status === 'confirmed' ? 'fa-circle-check' : 'fa-circle-xmark' %>"></i>
+                  <%= booking.status %>
+                </span>
+              </td>
+              <td data-label="Actions" style="text-align: right;">
+                <% if (booking.status === 'confirmed') { %>
+                  <button class="btn-cancel" onclick="cancelAppointment('<%= booking.id %>')">
+                    <i class="fa-solid fa-ban"></i> Cancel Session
+                  </button>
+                <% } else { %>
+                  <button class="btn-cancel" disabled>
+                    <i class="fa-solid fa-ban"></i> Cancelled
+                  </button>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<!-- Interactive Logic for Filtering and AJAX Cancellations -->
+<script>
+  // --- 1. Client-Side Booking Filter ---
+  const searchInput = document.getElementById('search-input');
+  const searchClearBtn = document.getElementById('search-clear-btn');
+  const tableRows = document.querySelectorAll('.booking-row');
+  const countBadge = document.getElementById('booking-count-badge');
+
+  function filterBookings() {
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    tableRows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      if (text.includes(query)) {
+        row.style.display = '';
+        visibleCount++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    if (query !== '') {
+      countBadge.textContent = `${visibleCount} match(es) found`;
+    } else {
+      countBadge.textContent = `<%= bookings.length %> total entries`;
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', filterBookings);
+  }
+
+  if (searchClearBtn) {
+    searchClearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterBookings();
+    });
+  }
+
+  // --- 2. AJAX Cancellation Operations ---
+  async function cancelAppointment(bookingId) {
+    if (!confirm(`Are you sure you want to cancel the appointment ${bookingId}?`)) {
+      return;
+    }
+
+    const row = document.querySelector(`.booking-row[data-booking-id="${bookingId}"]`);
+    if (!row) return;
+
+    const cancelBtn = row.querySelector('.btn-cancel');
+    const statusCell = row.querySelector('.status-cell');
+
+    // Display temporary loading status
+    cancelBtn.disabled = true;
+    cancelBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Cancelling...';
+
+    try {
+      const response = await fetch('/api/cancel-booking', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ id: bookingId })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        // Update Status Badge UI
+        statusCell.innerHTML = `
+          <span class="status-badge cancelled">
+            <i class="fa-solid fa-circle-xmark"></i>
+            cancelled
+          </span>
+        `;
+
+        // Update button status
+        cancelBtn.outerHTML = `
+          <button class="btn-cancel" disabled>
+            <i class="fa-solid fa-ban"></i> Cancelled
+          </button>
+        `;
+      } else {
+        alert(result.error || 'Failed to cancel the booking. Please contact support.');
+        cancelBtn.disabled = false;
+        cancelBtn.innerHTML = '<i class="fa-solid fa-ban"></i> Cancel Session';
+      }
+    } catch (err) {
+      alert('A network connection error occurred. Please try again.');
+      cancelBtn.disabled = false;
+      cancelBtn.innerHTML = '<i class="fa-solid fa-ban"></i> Cancel Session';
+    }
+  }
+</script>
+
+<%- include('partials/footer') %>

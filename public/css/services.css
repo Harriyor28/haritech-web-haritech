@@ -1,0 +1,712 @@
+/* ============================================================
+   HARITECH EXCLUSIVE SERVICES — services.css
+   Premium service category page styles
+   ============================================================ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. SERVICE HERO HEADER
+   ───────────────────────────────────────────────────────────── */
+
+.service-hero {
+  position: relative;
+  padding: 7rem 2rem 5rem;
+  background:
+    linear-gradient(
+      135deg,
+      var(--bg-primary, #0a0a0f) 0%,
+      var(--bg-secondary, #111118) 40%,
+      color-mix(in srgb, var(--color-primary, #00e5ff) 6%, var(--bg-primary, #0a0a0f)) 100%
+    );
+  overflow: hidden;
+  text-align: center;
+}
+
+/* grid overlay */
+.service-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
+}
+
+/* subtle radial glow behind content */
+.service-hero::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-primary, #00e5ff) 12%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.service-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* badge chip */
+.service-hero-content .badge,
+.service-hero-content .service-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary, #00e5ff);
+  background: color-mix(in srgb, var(--color-primary, #00e5ff) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary, #00e5ff) 25%, transparent);
+  border-radius: var(--radius-full, 9999px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.service-hero-content h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary, #ffffff);
+  letter-spacing: -0.02em;
+}
+
+/* accent underline — colour shifts per category via modifier classes */
+.service-hero-content h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  border-radius: var(--radius-full, 9999px);
+  background: linear-gradient(90deg, var(--color-primary, #00e5ff), var(--color-secondary, #ffab00));
+}
+
+/* category-specific accent overrides */
+.service-hero.category-solar .service-hero-content h1::after,
+.service-hero[data-accent="amber"] .service-hero-content h1::after {
+  background: linear-gradient(90deg, var(--color-secondary, #ffab00), #ff6d00);
+}
+
+.service-hero.category-electrical .service-hero-content h1::after,
+.service-hero[data-accent="cyan"] .service-hero-content h1::after {
+  background: linear-gradient(90deg, var(--color-primary, #00e5ff), #40c4ff);
+}
+
+.service-hero.category-automation .service-hero-content h1::after,
+.service-hero[data-accent="emerald"] .service-hero-content h1::after {
+  background: linear-gradient(90deg, var(--color-tertiary, #00e676), #69f0ae);
+}
+
+.service-hero.category-consulting .service-hero-content h1::after,
+.service-hero[data-accent="purple"] .service-hero-content h1::after {
+  background: linear-gradient(90deg, var(--color-purple, #b388ff), #ea80fc);
+}
+
+.service-hero-content .tagline,
+.service-hero-content p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--text-secondary, #a0a0b0);
+  max-width: 600px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   2. SERVICE CARDS GRID
+   ───────────────────────────────────────────────────────────── */
+
+.service-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+}
+
+.service-card {
+  position: relative;
+  padding: 2.25rem 2rem;
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-primary, rgba(255, 255, 255, 0.06));
+  border-radius: var(--radius-xl, 1.25rem);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition:
+    transform var(--transition-normal, 0.3s) ease,
+    box-shadow var(--transition-normal, 0.3s) ease,
+    border-color var(--transition-normal, 0.3s) ease;
+  overflow: hidden;
+}
+
+/* top-edge gradient accent */
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary, #00e5ff), var(--color-secondary, #ffab00));
+  opacity: 0;
+  transition: opacity var(--transition-normal, 0.3s) ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--color-primary, #00e5ff) 30%, transparent);
+  box-shadow:
+    0 12px 36px -8px color-mix(in srgb, var(--color-primary, #00e5ff) 15%, transparent),
+    var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.3));
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* icon circle */
+.service-card-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  border-radius: var(--radius-full, 9999px);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary, #00e5ff) 14%, transparent),
+    color-mix(in srgb, var(--color-secondary, #ffab00) 10%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary, #00e5ff) 18%, transparent);
+  flex-shrink: 0;
+  transition: transform var(--transition-normal, 0.3s) ease, box-shadow var(--transition-normal, 0.3s) ease;
+}
+
+.service-card:hover .service-card-icon {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary, #00e5ff) 25%, transparent);
+}
+
+.service-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary, #ffffff);
+  letter-spacing: -0.01em;
+}
+
+.service-card p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #a0a0b0);
+  margin: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   3. SOLAR CALCULATOR
+   ───────────────────────────────────────────────────────────── */
+
+.solar-calc-container {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto 4rem;
+  padding: 2.5rem 2.25rem 2.75rem;
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-primary, rgba(255, 255, 255, 0.06));
+  border-radius: var(--radius-xl, 1.25rem);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+/* warm amber glow behind calculator */
+.solar-calc-container::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-secondary, #ffab00) 10%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+  filter: blur(30px);
+}
+
+.solar-calc-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.solar-calc-header h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary, #ffffff);
+  margin-bottom: 0.4rem;
+}
+
+.solar-calc-header p {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #a0a0b0);
+}
+
+/* appliance input rows */
+.calc-appliance-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.calc-appliance-row label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary, #7a7a8a);
+  margin-bottom: 0.35rem;
+}
+
+.calc-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-primary, #ffffff);
+  background: var(--bg-primary, rgba(0, 0, 0, 0.3));
+  border: 1px solid var(--border-primary, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-md, 0.625rem);
+  outline: none;
+  transition:
+    border-color var(--transition-fast, 0.2s) ease,
+    box-shadow var(--transition-fast, 0.2s) ease;
+}
+
+.calc-input::placeholder {
+  color: var(--text-tertiary, #7a7a8a);
+  opacity: 0.6;
+}
+
+.calc-input:focus {
+  border-color: var(--color-secondary, #ffab00);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--color-secondary, #ffab00) 15%, transparent),
+    0 0 16px color-mix(in srgb, var(--color-secondary, #ffab00) 10%, transparent);
+}
+
+/* remove button */
+.calc-appliance-row .btn-remove {
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  background: color-mix(in srgb, #ff5252 12%, transparent);
+  border: 1px solid color-mix(in srgb, #ff5252 20%, transparent);
+  color: #ff5252;
+  border-radius: var(--radius-md, 0.625rem);
+  cursor: pointer;
+  transition: background var(--transition-fast, 0.2s) ease;
+}
+
+.calc-appliance-row .btn-remove:hover {
+  background: color-mix(in srgb, #ff5252 22%, transparent);
+}
+
+/* calculate button */
+.btn-calculate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.85rem 2.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #000;
+  background: linear-gradient(135deg, var(--color-secondary, #ffab00), #ff8f00);
+  border: none;
+  border-radius: var(--radius-lg, 0.875rem);
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition:
+    transform var(--transition-fast, 0.2s) ease,
+    box-shadow var(--transition-fast, 0.2s) ease;
+}
+
+.btn-calculate:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 24px color-mix(in srgb, var(--color-secondary, #ffab00) 35%, transparent),
+    0 0 40px color-mix(in srgb, var(--color-secondary, #ffab00) 18%, transparent);
+}
+
+.btn-calculate:active {
+  transform: translateY(0);
+}
+
+/* results grid */
+.calc-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.calc-result-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: var(--bg-primary, rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-primary, rgba(255, 255, 255, 0.06));
+  border-radius: var(--radius-lg, 0.875rem);
+  transition:
+    transform var(--transition-normal, 0.3s) ease,
+    border-color var(--transition-normal, 0.3s) ease,
+    box-shadow var(--transition-normal, 0.3s) ease;
+}
+
+.calc-result-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-secondary, #ffab00) 30%, transparent);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--color-secondary, #ffab00) 12%, transparent);
+}
+
+.calc-result-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--color-secondary, #ffab00), #ff6d00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+
+.calc-result-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary, #7a7a8a);
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   4. CTA SECTION
+   ───────────────────────────────────────────────────────────── */
+
+.service-cta-section {
+  padding: 3rem 2rem 5rem;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.service-cta-card {
+  position: relative;
+  text-align: center;
+  padding: 3.5rem 2.5rem;
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border-radius: var(--radius-xl, 1.25rem);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  /* gradient border via background-clip trick */
+  border: 1px solid transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-image:
+    linear-gradient(var(--bg-card, rgba(15, 15, 22, 0.92)), var(--bg-card, rgba(15, 15, 22, 0.92))),
+    linear-gradient(
+      135deg,
+      var(--color-primary, #00e5ff),
+      var(--color-secondary, #ffab00),
+      var(--color-tertiary, #00e676),
+      var(--color-purple, #b388ff)
+    );
+}
+
+/* ambient glow */
+.service-cta-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary, #00e5ff) 8%, transparent),
+    color-mix(in srgb, var(--color-purple, #b388ff) 6%, transparent)
+  );
+  z-index: -1;
+  filter: blur(30px);
+  opacity: 0.6;
+}
+
+.service-cta-card h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary, #ffffff);
+  margin-bottom: 0.75rem;
+}
+
+.service-cta-card p {
+  font-size: 1rem;
+  color: var(--text-secondary, #a0a0b0);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+/* CTA buttons */
+.service-cta-card .btn,
+.service-cta-card a[class*="btn"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: var(--radius-lg, 0.875rem);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform var(--transition-fast, 0.2s) ease,
+    box-shadow var(--transition-fast, 0.2s) ease,
+    background var(--transition-fast, 0.2s) ease;
+}
+
+.service-cta-card .btn-primary {
+  color: #000;
+  background: linear-gradient(135deg, var(--color-primary, #00e5ff), #40c4ff);
+  border: none;
+}
+
+.service-cta-card .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 24px color-mix(in srgb, var(--color-primary, #00e5ff) 35%, transparent),
+    0 0 40px color-mix(in srgb, var(--color-primary, #00e5ff) 16%, transparent);
+}
+
+.service-cta-card .btn-secondary,
+.service-cta-card .btn-outline {
+  color: var(--text-primary, #ffffff);
+  background: transparent;
+  border: 1px solid var(--border-primary, rgba(255, 255, 255, 0.12));
+}
+
+.service-cta-card .btn-secondary:hover,
+.service-cta-card .btn-outline:hover {
+  border-color: var(--color-primary, #00e5ff);
+  background: color-mix(in srgb, var(--color-primary, #00e5ff) 8%, transparent);
+  transform: translateY(-2px);
+}
+
+/* spacing between multiple buttons */
+.service-cta-card .btn + .btn,
+.service-cta-card a[class*="btn"] + a[class*="btn"] {
+  margin-left: 1rem;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   5. RESPONSIVE
+   ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .calc-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .calc-appliance-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  /* hero */
+  .service-hero {
+    padding: 5rem 1.25rem 3.5rem;
+  }
+
+  /* cards → single column */
+  .service-cards-grid {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .service-card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  /* calculator */
+  .solar-calc-container {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+    padding: 1.75rem 1.25rem 2rem;
+  }
+
+  .calc-appliance-row {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-results-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+
+  .calc-result-value {
+    font-size: 1.45rem;
+  }
+
+  .btn-calculate {
+    width: 100%;
+  }
+
+  /* CTA */
+  .service-cta-section {
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .service-cta-card {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .service-cta-card .btn + .btn,
+  .service-cta-card a[class*="btn"] + a[class*="btn"] {
+    margin-left: 0;
+    margin-top: 0.75rem;
+  }
+
+  .service-cta-card .btn,
+  .service-cta-card a[class*="btn"] {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .calc-results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-hero-content h1 {
+    font-size: 1.75rem;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   UTILITIES & EXTRAS
+   ───────────────────────────────────────────────────────────── */
+
+/* add-appliance link/button */
+.btn-add-appliance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secondary, #ffab00);
+  background: color-mix(in srgb, var(--color-secondary, #ffab00) 8%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--color-secondary, #ffab00) 25%, transparent);
+  border-radius: var(--radius-md, 0.625rem);
+  cursor: pointer;
+  transition: background var(--transition-fast, 0.2s) ease;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-add-appliance:hover {
+  background: color-mix(in srgb, var(--color-secondary, #ffab00) 16%, transparent);
+}
+
+/* subtle fade-in entrance animation */
+@keyframes serviceCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-card {
+  animation: serviceCardIn 0.5s ease both;
+}
+
+.service-card:nth-child(1) { animation-delay: 0.05s; }
+.service-card:nth-child(2) { animation-delay: 0.12s; }
+.service-card:nth-child(3) { animation-delay: 0.19s; }
+.service-card:nth-child(4) { animation-delay: 0.26s; }
+.service-card:nth-child(5) { animation-delay: 0.33s; }
+.service-card:nth-child(6) { animation-delay: 0.40s; }
+
+/* result card entrance */
+@keyframes resultPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.calc-result-card.show {
+  animation: resultPop 0.35s ease both;
+}
+
+.calc-result-card.show:nth-child(1) { animation-delay: 0.05s; }
+.calc-result-card.show:nth-child(2) { animation-delay: 0.12s; }
+.calc-result-card.show:nth-child(3) { animation-delay: 0.19s; }
+.calc-result-card.show:nth-child(4) { animation-delay: 0.26s; }

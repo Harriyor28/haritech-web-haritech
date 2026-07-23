@@ -1,0 +1,279 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<!-- CSS Link for Home -->
+<link rel="stylesheet" href="/css/home.css">
+
+<main>
+  <!-- ═══════════════════════ HERO SECTION ═══════════════════════ -->
+  <section class="hero-section">
+    <div class="hero-bg-glows">
+      <div class="glow-circle-1"></div>
+      <div class="glow-circle-2"></div>
+      <div class="glow-circle-3"></div>
+    </div>
+    <div class="hero-grid-overlay"></div>
+    
+    <!-- Floating Orbs -->
+    <div class="hero-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    
+    <div class="container">
+      <div class="hero-content reveal active">
+        <div class="badge hero-tagline">
+          <i class="fa-solid fa-bolt"></i> <%= settings.general.slogan %>
+        </div>
+        <h1 class="hero-title">Exclusive Technology, Energy & <span>Space Design</span></h1>
+        <p class="hero-description">
+          <%= settings.general.businessName %> integrates professional technology solutions, sustainable solar systems, smart home automation, security setups, dynamic branding, and luxury interior layouts designed to accelerate your growth.
+        </p>
+        <div class="hero-actions">
+          <a href="#services-explore" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Explore Services</a>
+          <a href="/consult" class="btn btn-outline"><i class="fa-solid fa-user-tie"></i> Book a Consultation</a>
+        </div>
+        
+        <!-- Trust Indicators -->
+        <div class="hero-trust-bar">
+          <div class="trust-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Trusted by 500+ clients</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <i class="fa-solid fa-star"></i>
+            <span>5-Star rated services</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <i class="fa-solid fa-certificate"></i>
+            <span>Certified professionals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ CORE DIVISIONS ═══════════════════════ -->
+  <section id="services-explore" class="section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge"><i class="fa-solid fa-gears"></i> What We Specialize In</div>
+        <h2>Our Core Divisions</h2>
+        <p>Discover our specialized departments delivering professional services to residential, corporate, and commercial clients.</p>
+      </div>
+
+      <div class="category-grid">
+        <% Object.keys(settings.services).forEach((catId, index) => { 
+             const cat = settings.services[catId];
+             let cardClass = 'card-cyan';
+             let iconClass = 'icon-cyan';
+             let faIcon = 'fa-solid fa-solar-panel';
+             
+             if (catId === 'digital-creative') {
+               cardClass = 'card-amber';
+               iconClass = 'icon-amber';
+               faIcon = 'fa-solid fa-display';
+             } else if (catId === 'space-design') {
+               cardClass = 'card-green';
+               iconClass = 'icon-green';
+               faIcon = 'fa-solid fa-couch';
+             }
+        %>
+          <div class="glass-panel category-card <%= cardClass %> reveal" style="transition-delay: <%= index * 0.12 %>s;">
+            <div class="category-card-icon <%= iconClass %>">
+              <i class="<%= faIcon %>"></i>
+            </div>
+            <h3><%= cat.title %></h3>
+            <p><%= cat.tagline %></p>
+            
+            <ul class="category-card-links">
+              <% cat.services.forEach(service => { %>
+                <li><i class="fa-solid fa-circle-check"></i> <%= service.title %></li>
+              <% }) %>
+            </ul>
+            
+            <a href="/services/<%= catId %>" class="card-cta">
+              Explore <%= cat.title %> <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ VALUE PROPOSITION ═══════════════════════ -->
+  <section class="section-padding values-section">
+    <div class="container">
+      <div class="values-container">
+        <div class="values-list reveal-left">
+          <div class="badge badge-purple"><i class="fa-solid fa-gem"></i> Why Haritech</div>
+          <h2>What Makes Us Different</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 28px;">At Haritech, we combine technology, creativity, and business innovation to deliver practical solutions that improve everyday living and business growth.</p>
+          
+          <div class="value-item">
+            <div class="value-item-icon icon-cyan">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div>
+              <h3>Smart Tech Integration</h3>
+              <p>We blend IoT home security, digital support, and tech engineering to automate and safeguard your environment.</p>
+            </div>
+          </div>
+          
+          <div class="value-item">
+            <div class="value-item-icon icon-amber">
+              <i class="fa-solid fa-solar-panel"></i>
+            </div>
+            <div>
+              <h3>Smart Energy Architecture</h3>
+              <p>Tailored off-grid/hybrid power designs ensuring that you never experience power blackouts, lowering operational costs.</p>
+            </div>
+          </div>
+
+          <div class="value-item">
+            <div class="value-item-icon icon-green">
+              <i class="fa-solid fa-paint-roller"></i>
+            </div>
+            <div>
+              <h3>Vibrant Luxury Space Art</h3>
+              <p>Our metallic and 3D epoxy flooring solutions provide seamless, glossy, durable finishes customized to your aesthetic.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="values-images reveal-right">
+          <div class="image-card-1 glass-panel"></div>
+          <div class="glass-panel image-card-2 glow-cyan">
+            <div class="image-stat">100%</div>
+            <h3 style="margin-bottom:8px;">Client Dedication</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">From solar installations to custom website development, we guarantee premium execution and lifetime support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ CONSULTATION CTA ═══════════════════════ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="glass-panel consultation-cta-banner glow-amber reveal">
+        <div class="badge badge-solar"><i class="fa-solid fa-user-tie"></i> Consultation & Training</div>
+        <h2 style="margin-top: 15px;">Need Strategic Advice or Tech Skill Development?</h2>
+        <p>Schedule a one-on-one session with our Principal Consultant to audit your business processes, or enroll in our digital transformation and practical ICT training courses.</p>
+        
+        <div class="consultation-cta-features">
+          <div class="consultation-feature-item"><i class="fa-solid fa-check-circle"></i> Startup Audits & Scaling</div>
+          <div class="consultation-feature-item"><i class="fa-solid fa-check-circle"></i> ICT Technical Training</div>
+          <div class="consultation-feature-item"><i class="fa-solid fa-check-circle"></i> Digital Transformation</div>
+        </div>
+        
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+          <a href="/consult" class="btn btn-secondary"><i class="fa-regular fa-calendar-days"></i> Schedule Appointment</a>
+          <a href="/consult#training-section" class="btn btn-outline"><i class="fa-solid fa-graduation-cap"></i> Learn About Training</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ STATISTICS ═══════════════════════ -->
+  <section class="section-padding stats-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge badge-purple"><i class="fa-solid fa-chart-line"></i> Our Impact</div>
+        <h2>Numbers That Speak</h2>
+        <p>Real results from years of dedicated service delivery across Nigeria.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="glass-panel stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-solar-panel"></i></div>
+          <div class="stat-number" data-target="500" data-suffix="+">500+</div>
+          <div class="stat-label">Solar Systems Installed</div>
+        </div>
+        <div class="glass-panel stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div>
+          <div class="stat-number" data-target="1000" data-suffix="+" data-display="1k+">1k+</div>
+          <div class="stat-label">Students Trained</div>
+        </div>
+        <div class="glass-panel stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-building"></i></div>
+          <div class="stat-number" data-target="350" data-suffix="+">350+</div>
+          <div class="stat-label">Spaces Beautified</div>
+        </div>
+        <div class="glass-panel stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-face-smile"></i></div>
+          <div class="stat-number" data-target="99" data-suffix="%">99%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ TESTIMONIALS ═══════════════════════ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge"><i class="fa-solid fa-comments"></i> Success Stories</div>
+        <h2>What Our Clients Say</h2>
+        <p>Read experiences from homeowners, businesses, and trainees who transformed their operations with Haritech.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <!-- Testimonial 1 -->
+        <div class="glass-panel testimonial-card reveal">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "Haritech installed a hybrid inverter system and CCTV cameras in our business office. Power outages are a thing of the past and our security monitoring is crystal clear. Outstanding team!"
+          </p>
+          <div class="testimonial-user">
+            <div class="testimonial-user-avatar">TO</div>
+            <div class="testimonial-user-info">
+              <h4>Tunde Ogunleye</h4>
+              <p>Director, Ogunleye Logistics Hub</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="glass-panel testimonial-card reveal">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "The 3D metallic epoxy flooring Haritech did in our hotel lobby is breath-taking. Every single client asks about it. They also built our booking portal which integrates perfectly with our system."
+          </p>
+          <div class="testimonial-user">
+            <div class="testimonial-user-avatar">AM</div>
+            <div class="testimonial-user-info">
+              <h4>Amara Madu</h4>
+              <p>Manager, Sapphire Suites</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="glass-panel testimonial-card reveal">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p class="testimonial-text">
+            "Their ICT training program gave my team the confidence to handle all our digital operations in-house. Professional, patient, and they truly care about results."
+          </p>
+          <div class="testimonial-user">
+            <div class="testimonial-user-avatar">FK</div>
+            <div class="testimonial-user-info">
+              <h4>Fatima Kanu</h4>
+              <p>CEO, Kanu Digital Agency</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

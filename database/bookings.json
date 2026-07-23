@@ -1,0 +1,38 @@
+[
+  {
+    "id": "HB-376927",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "08031234567",
+    "category": "Solar & Energy System Audit",
+    "date": "2026-05-25",
+    "time": "10:00 AM",
+    "notes": "Need a quote for a 5kVA solar system.",
+    "status": "cancelled",
+    "createdAt": "2026-05-21T13:04:01.251Z"
+  },
+  {
+    "id": "HB-207769",
+    "name": "John Doe Test",
+    "email": "johndoe@test.com",
+    "phone": "1234567890",
+    "category": "Solar Installation Auditing",
+    "date": "2026-06-10",
+    "time": "09:00 AM",
+    "notes": "Verifying automated booking system.",
+    "status": "confirmed",
+    "createdAt": "2026-06-05T16:27:53.739Z"
+  },
+  {
+    "id": "HB-435027",
+    "name": "John Doe Test",
+    "email": "johndoe@test.com",
+    "phone": "1234567890",
+    "category": "Solar Installation Auditing",
+    "date": "2026-06-10",
+    "time": "10:00 AM",
+    "notes": "Verifying automated booking system.",
+    "status": "cancelled",
+    "createdAt": "2026-06-05T16:28:10.917Z"
+  }
+]

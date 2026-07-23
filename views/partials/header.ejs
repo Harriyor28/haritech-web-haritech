@@ -1,0 +1,46 @@
+<header class="main-header" id="header">
+  <div class="container">
+    <nav class="navbar">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon">
+          <% if (settings.general.logoType === 'image' && settings.general.logoImageUrl) { %>
+            <img src="<%= settings.general.logoImageUrl %>" alt="Logo" class="logo-img" style="height: 32px; width: auto; object-fit: contain; vertical-align: middle;">
+          <% } else { %>
+            <i class="<%= settings.general.logoIconClass || 'fa-solid fa-microchip' %>"></i>
+          <% } %>
+        </span>
+        <span><%= settings.general.businessName %></span>
+      </a>
+      
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="/" class="nav-link <%= typeof title !== 'undefined' && title.includes('Home') ? 'active' : '' %>">Home</a></li>
+        
+        <!-- Services dropdown / dynamic links -->
+        <li><a href="/services/energy-tech" class="nav-link <%= typeof categoryId !== 'undefined' && categoryId === 'energy-tech' ? 'active' : '' %>">Energy & Tech</a></li>
+        <li><a href="/services/digital-creative" class="nav-link <%= typeof categoryId !== 'undefined' && categoryId === 'digital-creative' ? 'active' : '' %>">Digital & Creative</a></li>
+        <li><a href="/services/space-design" class="nav-link <%= typeof categoryId !== 'undefined' && categoryId === 'space-design' ? 'active' : '' %>">Space Design</a></li>
+        
+        <li><a href="/consult" class="nav-link <%= typeof title !== 'undefined' && title.includes('Consultation') ? 'active' : '' %>">Consultation & Training</a></li>
+        <li><a href="/bookings" class="nav-link <%= typeof title !== 'undefined' && title.includes('Bookings') ? 'active' : '' %>">My Bookings</a></li>
+        <li><a href="/contact" class="nav-link <%= typeof title !== 'undefined' && title.includes('Contact') ? 'active' : '' %>">Contact</a></li>
+      </ul>
+      
+      <div class="header-actions">
+        <!-- Light/Dark Mode Switcher -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+        
+        <% if (session && session.isAdmin) { %>
+          <a href="/admin/logout" class="btn btn-outline" style="border-color: hsla(0, 80%, 55%, 0.4); color: hsl(0, 80%, 65%); padding: 10px 18px; margin-right: 8px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        <% } %>
+        
+        <a href="/consult#booking-section" class="btn btn-primary"><i class="fa-regular fa-calendar-check"></i> Book Session</a>
+        
+        <!-- Mobile Menu Icon -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>

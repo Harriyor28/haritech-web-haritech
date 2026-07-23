@@ -1,0 +1,161 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<!-- CSS Link for Contact Page Layouts (using Booking Grid & Forms) -->
+<link rel="stylesheet" href="/css/consult.css">
+
+<main class="container" style="padding-top: 150px; padding-bottom: 80px;">
+  <!-- Hero / Intro -->
+  <section class="reveal active" style="text-align: center; margin-bottom: 60px;">
+    <div class="badge"><i class="fa-solid fa-envelope"></i> Contact Us</div>
+    <h1 style="margin-top: 15px; font-size: 2.8rem;">Get In Touch With Haritech</h1>
+    <p style="color: var(--text-secondary); max-width: 600px; margin: 10px auto 0 auto;">
+      Have a project proposal, general support question, or cafe service inquiry? Submit your message below.
+    </p>
+  </section>
+
+  <div class="booking-grid reveal">
+    <!-- Left Column: Cafe Support & Office Details -->
+    <div class="glass-panel calendar-card glow-blue">
+      <div class="badge badge-solar"><i class="fa-solid fa-clock"></i> Operations & Cafe Hub</div>
+      <h2 style="font-size: 1.6rem; margin-top: 15px; margin-bottom: 20px;">Cyber Café & Online Center</h2>
+      <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px;">
+        Our physical office offers high-speed browsing systems, heavy-duty printing and duplication setups, scanning devices, and assisted registrations (e.g. JAMB, WAEC, NECO, visa forms).
+      </p>
+
+      <div class="results-grid" style="margin-bottom: 30px;">
+        <div class="result-item" style="padding: 12px 16px;">
+          <span class="result-label"><i class="fa-regular fa-clock"></i> Weekdays:</span>
+          <span class="result-value" style="font-size:0.95rem; color:var(--text-primary);">08:00 AM - 06:00 PM</span>
+        </div>
+        <div class="result-item" style="padding: 12px 16px;">
+          <span class="result-label"><i class="fa-regular fa-clock"></i> Saturdays:</span>
+          <span class="result-value" style="font-size:0.95rem; color:var(--text-primary);">09:00 AM - 04:00 PM</span>
+        </div>
+        <div class="result-item" style="padding: 12px 16px;">
+          <span class="result-label"><i class="fa-regular fa-clock"></i> Sundays:</span>
+          <span class="result-value" style="font-size:0.95rem; color:var(--text-muted);">Closed</span>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.15rem; margin-bottom: 16px;"><i class="fa-solid fa-list-check" style="color:var(--color-primary);"></i> Cafe Assisted Services:</h3>
+      <ul class="expert-topics" style="gap:10px;">
+        <li><i class="fa-solid fa-check" style="font-size:0.8rem; color:var(--color-secondary);"></i> JAMB / UTME / Post-UTME Registrations</li>
+        <li><i class="fa-solid fa-check" style="font-size:0.8rem; color:var(--color-secondary);"></i> WAEC & NECO Scratch Card Purchase & Result Printouts</li>
+        <li><i class="fa-solid fa-check" style="font-size:0.8rem; color:var(--color-secondary);"></i> Visa Applications & Online Bio Data Processing</li>
+        <li><i class="fa-solid fa-check" style="font-size:0.8rem; color:var(--color-secondary);"></i> High-Speed Printing, Lamination, and Scanning</li>
+      </ul>
+    </div>
+
+    <!-- Right Column: Inquiry Form -->
+    <div class="glass-panel booking-form-card" id="contact-form-container" style="min-height: 400px; display: flex; flex-direction: column; justify-content: center;">
+      <!-- Success Pane -->
+      <div class="booking-success-overlay" id="contact-success-pane" style="padding: 30px;">
+        <div class="success-icon"><i class="fa-solid fa-paper-plane"></i></div>
+        <h3>Message Sent!</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">Thank you. Your inquiry has been successfully transmitted to our service desk.</p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 30px;">A Haritech representative will respond via email or phone within 24 working hours.</p>
+        <button class="btn btn-primary" onclick="resetContactForm()"><i class="fa-solid fa-rotate-left"></i> Send Another Message</button>
+      </div>
+
+      <!-- General Inquiry Form -->
+      <form id="contact-inquiry-form">
+        <h3 style="margin-bottom: 8px;">Send Inquiry</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">Complete the form and we will connect you to the appropriate department.</p>
+
+        <div class="form-group">
+          <label for="contact-name" class="form-label">Your Name</label>
+          <input type="text" id="contact-name" class="form-input" placeholder="e.g. Jane Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-email" class="form-label">Email Address</label>
+          <input type="email" id="contact-email" class="form-input" placeholder="e.g. jane@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-service" class="form-label">Department / Service Area</label>
+          <select id="contact-service" class="form-input" style="background: var(--bg-app); cursor: pointer;" required>
+            <option value="ICT Solutions & Technical Support">ICT Solutions & Tech Support</option>
+            <option value="Solar & Smart Energy Solutions">Solar & Smart Energy Solutions</option>
+            <option value="Smart Home Automation">Smart Home Automation</option>
+            <option value="CCTV & Security Systems">CCTV & Security Systems</option>
+            <option value="Web Development & Digital Services">Web Development & Digital Services</option>
+            <option value="Printing, Branding & Graphics">Printing, Branding & Graphics Design</option>
+            <option value="Cyber Café & Assisted Online Services">Cyber Café & Online Services</option>
+            <option value="3D Epoxy & Interior Decorating">3D Epoxy & Interior Finishing</option>
+            <option value="Strategic Business Consultation">Strategic Business Consultation</option>
+            <option value="ICT Training & Academy Programs">ICT Academy & Skill Training</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-subject" class="form-label">Subject</label>
+          <input type="text" id="contact-subject" class="form-input" placeholder="e.g. Solar panel quote for duplex" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message" class="form-label">Message / Details</label>
+          <textarea id="contact-message" class="form-input" placeholder="Specify your requirements or questions in detail..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script>
+  const contactForm = document.getElementById('contact-inquiry-form');
+  const successPane = document.getElementById('contact-success-pane');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('contact-name').value;
+      const email = document.getElementById('contact-email').value;
+      const service = document.getElementById('contact-service').value;
+      const subject = document.getElementById('contact-subject').value;
+      const message = document.getElementById('contact-message').value;
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+
+      try {
+        const response = await fetch('/api/inquire', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name, email, service, subject, message })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          successPane.style.display = 'flex';
+          contactForm.reset();
+        } else {
+          alert(result.error || 'Failed to submit inquiry. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Send Message';
+        }
+      } catch (err) {
+        alert('A network connectivity error occurred. Please try again.');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send Message';
+      }
+    });
+  }
+
+  function resetContactForm() {
+    successPane.style.display = 'none';
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = 'Send Message';
+  }
+</script>
+
+<%- include('partials/footer') %>
